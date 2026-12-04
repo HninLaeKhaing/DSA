@@ -1,0 +1,24 @@
+
+import java.util.HashMap;
+
+class Solution {
+    public int subarraySum(int[] nums, int k) {
+
+        HashMap<Integer, Integer> PS = new HashMap<>();
+        PS.put(0,1);  // first prefix sum val == 0, and its frequency == 1
+
+        int sum = 0;
+        int count = 0;
+        for(int num:nums){
+            sum += num;
+            
+            if(PS.containsKey(sum - k)){ //checking in the PS, Key val or not
+                count += PS.get(sum - k);// add the val(freq) of key to count
+            }
+             
+            PS.put(sum,PS.getOrDefault(sum,0) +1);//add the key and val(freq) to PS
+        }
+        return count;
+        
+    }
+}
