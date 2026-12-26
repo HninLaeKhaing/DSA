@@ -1,0 +1,19 @@
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+        List<Integer> b = new ArrayList<>();
+        for(int i = 0; i< bulbs.size(); i++){ 
+            if(!b.contains(bulbs.get(i))){
+                b.add(bulbs.get(i));
+            } 
+            else if(b.contains(bulbs.get(i))){
+                b.remove(bulbs.get(i));
+            } 
+            
+        }   
+            
+        Collections.sort(b);
+        return b;
+
+        
+    }
+}
